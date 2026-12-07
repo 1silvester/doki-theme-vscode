@@ -217,3 +217,27 @@ Here are various examples of options currently available:
 Once you have completed all of those steps, you've got all the things available to import your new theme!
 
 [Here is an example pull request that captures all the artifacts from the development process of imported themes](https://github.com/doki-theme/doki-theme-vscode/pull/82/files).
+
+## Installing the Cowboy Bebop theme on another computer
+
+From this repository, run `python3 buildSrc/packageSpikeTheme.py` to build the
+Spike theme and artwork as a standalone VSIX in `out/`. Transfer the VSIX to
+the other computer and run `code --install-extension <file.vsix>`, or use
+**Extensions: Install from VSIX...** in the Command Palette. Select
+**Doki Theme: Cowboy Bebop: Spike** in **Preferences: Color Theme**.
+
+To use the artwork with the Doki Theme extension, find the installed theme
+with `code --locate-extension local-themes.doki-cowboy-bebop`. Use absolute
+paths to the following files under its `assets/themes/cowboy-bebop/` directory
+(or the same files from this repository) in your VS Code user settings.
+
+| Setting | Value |
+| --- | --- |
+| `doki.sticker.path` | `spike-sticker.png` |
+| `doki.sticker.css` | `z-index:100;background-position:100% 97%;background-size:auto 320px` |
+| `doki.wallpaper.path` | `spike-wallpaper.png` |
+| `doki.background.path` | `spike-background.png` |
+| `doki.statusbar.name` | `Spike Spiegel` |
+
+Make the artwork settings changes with the Doki Theme extension active, then
+reload the VS Code window once Doki reports that the custom assets are installed.

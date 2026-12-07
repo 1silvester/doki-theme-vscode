@@ -339,13 +339,18 @@ evaluateTemplates(
     }));
 
     const zeroTwoObsidianID = '13adffd9-acbe-47af-8101-fa71269a4c5c';
-    const themes = dokiDefinitions.map((dokiDefinition) => ({
+    // Keep theme contributions shipped directly with the extension.
+    const bundledThemes = packageJson.contributes.themes.filter(
+      (theme: { path: string }) => !theme.path.startsWith(`./${themeOutputDirectory}/`)
+    );
+    const generatedThemes = dokiDefinitions.map((dokiDefinition) => ({
       id: dokiDefinition.id,
       label: `Doki Theme: ${getGroupName(dokiDefinition)} ${getThemeDisplayName(dokiDefinition)
       }`,
       path: `./${themeOutputDirectory}/${getName(dokiDefinition)}${themePostfix}`,
       uiTheme: dokiDefinition.dark ? "vs-dark" : "vs",
-    })).sort((a, b) => {
+    }));
+    const themes = generatedThemes.concat(bundledThemes).sort((a, b) => {
       if (a.id === zeroTwoObsidianID) {
         return -1;
       } else if (b.id === zeroTwoObsidianID) {
